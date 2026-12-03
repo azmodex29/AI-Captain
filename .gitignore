@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/.venv/
+backend/data/*.zip
+backend/data/ports_cache.json
+backend/data/land_union.geojson
+!backend/data/land_union.geojson
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Deployment credentials and local runtime artifacts
+service-account*.json
+*.pem
+*.key
+.DS_Store
