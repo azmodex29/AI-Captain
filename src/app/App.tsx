@@ -128,7 +128,7 @@ export default function App() {
   useEffect(() => {
     if (!viewer || viewer.isDestroyed() || viewMode !== "globe") return;
     const handler = new ScreenSpaceEventHandler(viewer.scene.canvas);
-    handler.setInputAction((movement: { position: { x: number; y: number } }) => {
+    handler.setInputAction((movement: { position: Cartesian2 }) => {
       const globePoint = viewer.camera.pickEllipsoid(movement.position, Ellipsoid.WGS84);
       if (globePoint) enterMap();
     }, ScreenSpaceEventType.LEFT_CLICK);
@@ -233,7 +233,7 @@ export default function App() {
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     const handler = new ScreenSpaceEventHandler(viewer.scene.canvas);
-    handler.setInputAction((movement: { endPosition: { x: number; y: number } }) => {
+    handler.setInputAction((movement: { endPosition: Cartesian2 }) => {
       const picked = viewer.scene.pick(movement.endPosition);
       const entity = picked?.id;
       const entityId = typeof entity?.id === "string" ? entity.id : null;

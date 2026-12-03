@@ -76,11 +76,11 @@ export function GlobeCanvas({ onViewerReady }: Props) {
       scene.screenSpaceCameraController.maximumZoomDistance = 30_000_000;
 
       viewer.camera.setView({
-        destination: {
-          x: 13_378_137.0,
-          y: -4_650_000.0,
-          z: 4_140_000.0,
-        },
+        destination: new Cartesian3(
+          13_378_137.0,
+          -4_650_000.0,
+          4_140_000.0,
+        ),
       });
 
       // Keep a gentle orbital drift without forcing a React render every frame.
